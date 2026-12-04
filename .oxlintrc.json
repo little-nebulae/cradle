@@ -29,6 +29,8 @@
   "rules": {
     "no-console": "off",
     "func-style": "off",
+    "sort-imports": "off",
+    "sort-keys": "off",
     "import/unambiguous": "off",
     "import/prefer-default-export": "off",
     "import/no-named-export": "off",
