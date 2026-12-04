@@ -2,8 +2,8 @@ export abstract class BaseError<
   TCode extends string,
   TCause = undefined,
 > extends Error {
-  declare cause: TCause;
   abstract readonly code: TCode;
+  declare readonly cause: TCause;
 
   constructor(
     message: string,
