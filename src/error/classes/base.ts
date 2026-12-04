@@ -13,3 +13,5 @@ export abstract class BaseError<
     this.name = "BaseError";
   }
 }
+
+export type AnyBaseError = BaseError<string, unknown>;
