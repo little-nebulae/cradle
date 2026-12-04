@@ -28,6 +28,7 @@
   },
   "rules": {
     "oxc/no-async-await": "off",
+    "oxc/no-rest-spread-properties": "off",
     "no-console": "off",
     "func-style": "off",
     "sort-imports": "off",
@@ -43,7 +44,8 @@
     "typescript/explicit-member-accessibility": "off",
     "typescript/explicit-function-return-type": "off",
     "typescript/explicit-module-boundary-types": "off",
-    "typescript/prefer-readonly-parameter-types": "warn",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/no-empty-interface": "warn",
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",
     "typescript/no-import-type-side-effects": "error",
