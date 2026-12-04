@@ -27,6 +27,7 @@
     "node": true
   },
   "rules": {
+    "oxc/no-async-await": "off",
     "no-console": "off",
     "func-style": "off",
     "sort-imports": "off",
