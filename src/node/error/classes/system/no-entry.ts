@@ -13,7 +13,7 @@ export interface NodeNoEntrySystemErrorCause extends NodeJS.ErrnoException {
 }
 
 export class NodeNoEntrySystemError extends BaseError<
-  typeof NODE_NO_ENTRY_SYSTEM_ERROR_ENUM.CODE,
+  NodeNoEntrySystemErrorCode,
   NodeNoEntrySystemErrorCause
 > {
   readonly code = NODE_NO_ENTRY_SYSTEM_ERROR_ENUM.CODE;
