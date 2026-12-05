@@ -49,6 +49,7 @@
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",
     "typescript/no-import-type-side-effects": "error",
+    "unicorn/text-encoding-identifier-case": "off",
     "unicorn/custom-error-definition": "error"
   },
   "overrides": [
