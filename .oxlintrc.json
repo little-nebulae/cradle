@@ -47,6 +47,7 @@
     "import/no-named-export": "off",
     "import/group-exports": "off",
     "import/no-nodejs-modules": "off",
+    "import/exports-last": "off",
     "import/no-default-export": "error",
     "import/consistent-type-specifier-style": "error",
     "import/no-cycle": "error",
