@@ -42,6 +42,7 @@
     "new-cap": "off",
     "max-lines-per-function": "off",
     "max-classes-per-file": "off",
+    "no-duplicate-imports": "off",
     "import/unambiguous": "off",
     "import/prefer-default-export": "off",
     "import/max-dependencies": "off",
