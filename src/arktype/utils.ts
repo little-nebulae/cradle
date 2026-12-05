@@ -1,9 +1,9 @@
 import type { ArkErrors } from "arktype";
 
-import type { SerializedArkError } from "@/arktype/schemas";
+import type { SerializedArkErrors } from "@/arktype/schemas";
 
-import { SerializedArkErrorSchema } from "@/arktype/schemas";
+import { SerializedArkErrorsSchema } from "@/arktype/schemas";
 
-export function serializeArkErrors(errors: ArkErrors): SerializedArkError[] {
-  return SerializedArkErrorSchema.array().assert(errors.toJSON());
+export function serializeArkErrors(errors: ArkErrors): SerializedArkErrors {
+  return SerializedArkErrorsSchema.assert(errors.toJSON());
 }

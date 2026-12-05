@@ -1,6 +1,6 @@
 import { type } from "arktype";
 
-import { SerializedArkErrorSchema } from "@/arktype/schemas";
+import { SerializedArkErrorsSchema } from "@/arktype/schemas";
 import { VALIDATION_ERROR_CODE } from "@/std/error/classes/validation";
 
 export const NoteSchema = type({
@@ -17,6 +17,6 @@ export const InvalidNewNoteResponseBodySchema = type({
   error: {
     code: type.unit(VALIDATION_ERROR_CODE),
     message: "string.nonblank",
-    issues: SerializedArkErrorSchema.array(),
+    issues: SerializedArkErrorsSchema,
   },
 });
