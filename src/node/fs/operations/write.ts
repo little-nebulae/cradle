@@ -1,12 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import {
-  NodeFileTooBigSystemError,
-  NodeNameTooLongSystemError,
-  NodeNoEntrySystemError,
-  NodeNotDirectorySystemError,
-} from "@/node/error/classes/system";
+import { NodeSystemError } from "@/node/error/classes/system";
 import { isNodeErrnoException } from "@/node/error/utils";
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/node/fs/constants";
 import { UnexpectedError } from "@/std/error/classes/unexpected";
@@ -33,40 +28,44 @@ export async function nodeWriteTextFile(
       const absolutePath = resolve(path);
       const operation = `write text file to ${absolutePath}`;
       if (isError(error) && isNodeErrnoException(error)) {
-        if (NodeNoEntrySystemError.isCause(error)) {
-          return new NodeNoEntrySystemError({
+        if (NodeSystemError.isCause(error, "NO_ENTRY")) {
+          return new NodeSystemError({
             message: composeErrorMessage({
               operation,
               reason: `a directory component in ${absolutePath} does not exist or is a dangling symbolic link`,
             }),
+            shortCode: "NO_ENTRY",
             cause: error,
           });
         }
-        if (NodeNotDirectorySystemError.isCause(error)) {
-          return new NodeNotDirectorySystemError({
+        if (NodeSystemError.isCause(error, "NOT_DIRECTORY")) {
+          return new NodeSystemError({
             message: composeErrorMessage({
               operation,
               reason: `a component used as a directory in ${absolutePath} is not a directory`,
             }),
+            shortCode: "NOT_DIRECTORY",
             cause: error,
           });
         }
-        if (NodeFileTooBigSystemError.isCause(error)) {
-          return new NodeFileTooBigSystemError({
+        if (NodeSystemError.isCause(error, "FILE_TOO_BIG")) {
+          return new NodeSystemError({
             message: composeErrorMessage({
               operation,
               reason:
                 "the content exceeds the implementation-defined maximum file size or the process's file size limit",
             }),
+            shortCode: "FILE_TOO_BIG",
             cause: error,
           });
         }
-        if (NodeNameTooLongSystemError.isCause(error)) {
-          return new NodeNameTooLongSystemError({
+        if (NodeSystemError.isCause(error, "NAME_TOO_LONG")) {
+          return new NodeSystemError({
             message: composeErrorMessage({
               operation: "write text file",
               reason: "path was too long",
             }),
+            shortCode: "NAME_TOO_LONG",
             cause: error,
           });
         }
