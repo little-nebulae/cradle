@@ -1,6 +1,6 @@
 import { type } from "arktype";
 
 export const NoteSchema = type({
-  name: "string",
-  content: "string",
+  name: "string.nonblank <= 255",
+  content: "string.nonblank",
 });
