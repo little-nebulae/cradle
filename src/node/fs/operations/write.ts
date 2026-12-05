@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { NodeNameTooLongSystemError } from "@/node/error/classes/system/name-too-long";
 import { NodeNoEntrySystemError } from "@/node/error/classes/system/no-entry";
 import { NodeNotDirectorySystemError } from "@/node/error/classes/system/not-directory";
 import { isNodeErrnoException } from "@/node/error/utils";
@@ -43,6 +44,15 @@ export async function nodeWriteTextFile(
             message: composeErrorMessage({
               operation,
               reason: `a component used as a directory in ${absolutePath} is not a directory`,
+            }),
+            cause: error,
+          });
+        }
+        if (NodeNameTooLongSystemError.isCause(error)) {
+          return new NodeNameTooLongSystemError({
+            message: composeErrorMessage({
+              operation: "write text file",
+              reason: "path was too long",
             }),
             cause: error,
           });
