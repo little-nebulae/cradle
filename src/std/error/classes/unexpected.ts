@@ -1,4 +1,4 @@
-import { BaseError } from "@/error/classes/base";
+import { BaseError } from "@/std/error/classes/base";
 
 export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 export type UnexpectedErrorCode = typeof UNEXPECTED_ERROR_CODE;

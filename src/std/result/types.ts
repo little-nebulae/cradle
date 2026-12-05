@@ -1,4 +1,4 @@
-import type { AnyBaseError } from "@/error/classes/base";
+import type { AnyBaseError } from "@/std/error/classes/base";
 
 export interface ResultDetails {
   source: string;

@@ -1,7 +1,7 @@
 import type { Except } from "type-fest";
 
-import type { AnyBaseError } from "@/error/classes/base";
-import type { Failure, Success } from "@/result/types";
+import type { AnyBaseError } from "@/std/error/classes/base";
+import type { Failure, Success } from "@/std/result/types";
 
 export function createSuccess<TData>({
   data,
