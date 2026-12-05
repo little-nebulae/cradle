@@ -1,8 +1,12 @@
 import { writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
+import { NodeNoEntrySystemError } from "@/node/error/classes/system/no-entry";
+import { isNodeErrnoException } from "@/node/error/utils";
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/node/fs/constants";
 import { UnexpectedError } from "@/std/error/classes/unexpected";
 import { composeErrorMessage } from "@/std/error/utils/compose-error-message";
+import { isError } from "@/std/error/utils/is-error";
 import { produceAsyncResult } from "@/std/result/utils/produce";
 
 export async function nodeWriteTextFile(
@@ -20,13 +24,25 @@ export async function nodeWriteTextFile(
       writeFile(path, text, {
         encoding: NODE_FS_DEFAULT_CHARACTER_ENCODING,
       }),
-    catchFn: (error) =>
-      new UnexpectedError({
-        message: composeErrorMessage({
-          operation: `write text file to ${path}`,
-        }),
+    catchFn: (error) => {
+      const absolutePath = resolve(path);
+      const operation = `write text file to ${absolutePath}`;
+      if (isError(error) && isNodeErrnoException(error)) {
+        if (NodeNoEntrySystemError.isCause(error)) {
+          return new NodeNoEntrySystemError({
+            message: composeErrorMessage({
+              operation,
+              reason: `a directory component in ${absolutePath} does not exist or is a dangling symbolic link`,
+            }),
+            cause: error,
+          });
+        }
+      }
+      return new UnexpectedError({
+        message: composeErrorMessage({ operation }),
         cause: error,
-      }),
+      });
+    },
     details: {
       input: { path, text },
       source: "@little-nebulae/cradle/src/node/fs/operations/write.ts",
