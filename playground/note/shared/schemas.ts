@@ -6,3 +6,5 @@ export const NoteSchema = type({
   createdAt: "Date",
   updatedAt: "Date",
 });
+
+export const NewNoteSchema = NoteSchema.pick("name", "content");
