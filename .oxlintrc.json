@@ -58,6 +58,7 @@
     "typescript/explicit-function-return-type": "off",
     "typescript/explicit-module-boundary-types": "off",
     "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/no-non-null-assertion": "off",
     "typescript/no-empty-interface": "warn",
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",

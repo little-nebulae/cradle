@@ -1,5 +1,7 @@
 import type { ArkErrorCode } from "arktype";
 
+export const SYMBOL_PREFIX = "sym:";
+
 export const ARKTYPE_ERROR_CODE_ENUM = {
   AFTER: "after",
   BEFORE: "before",
