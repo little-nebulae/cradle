@@ -1,7 +1,5 @@
 import type { ArkErrorCode } from "arktype";
 
-import { type } from "arktype";
-
 export const ARKTYPE_ERROR_CODE_ENUM = {
   AFTER: "after",
   BEFORE: "before",
@@ -23,7 +21,3 @@ export const ARKTYPE_ERROR_CODE_ENUM = {
   UNION: "union",
   UNIT: "unit",
 } as const satisfies Record<Uppercase<ArkErrorCode>, ArkErrorCode>;
-
-export const ArkErrorCodeSchema = type.enumerated(
-  ...Object.values(ARKTYPE_ERROR_CODE_ENUM),
-);
