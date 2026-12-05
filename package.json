@@ -25,7 +25,6 @@
     "fix": "pnpm run lint:fix && pnpm run fmt",
     "test": "vitest run",
     "try": "oxnode ./src/try.ts",
-    "play:server": "oxnode ./playground/server.ts",
     "play:note:api": "oxnode ./playground/note/api/index.ts"
   },
   "devDependencies": {
