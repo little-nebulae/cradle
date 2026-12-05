@@ -144,3 +144,39 @@ export class NodeNameTooLongSystemError extends BaseError<
     return exception.errno === NODE_NAME_TOO_LONG_SYSTEM_ERROR_ENUM.CAUSE.ERRNO;
   }
 }
+
+export const NODE_OVERFLOW_SYSTEM_ERROR_ENUM = {
+  CODE: "NODE_OVERFLOW_SYSTEM_ERROR",
+  CAUSE: { ERRNO: -75 },
+} as const;
+
+export type NodeOverflowSystemErrorCode =
+  typeof NODE_OVERFLOW_SYSTEM_ERROR_ENUM.CODE;
+
+export interface NodeOverflowSystemErrorCause extends NodeJS.ErrnoException {
+  errno: typeof NODE_OVERFLOW_SYSTEM_ERROR_ENUM.CAUSE.ERRNO;
+}
+
+export class NodeOverflowSystemError extends BaseError<
+  NodeOverflowSystemErrorCode,
+  NodeOverflowSystemErrorCause
+> {
+  readonly code = NODE_OVERFLOW_SYSTEM_ERROR_ENUM.CODE;
+
+  constructor({
+    message,
+    cause,
+  }: {
+    message?: string;
+    cause: NodeOverflowSystemErrorCause;
+  }) {
+    super(message ?? cause.message, cause);
+    this.name = "NodeOverflowSystemError";
+  }
+
+  static isCause(
+    exception: NodeJS.ErrnoException,
+  ): exception is NodeOverflowSystemErrorCause {
+    return exception.errno === NODE_OVERFLOW_SYSTEM_ERROR_ENUM.CAUSE.ERRNO;
+  }
+}
