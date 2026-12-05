@@ -7,3 +7,12 @@ export const ArkErrorsSchema = type.instanceOf(ArkErrors);
 export const ArkErrorCodeSchema = type.enumerated(
   ...Object.values(ARKTYPE_ERROR_CODE_ENUM),
 );
+
+export const JsonArkErrorSchema = type({
+  code: ArkErrorCodeSchema,
+  path: "string[]",
+  expected: "string",
+  message: "string",
+  "errors?": "this[]",
+});
+export type JsonArkError = typeof JsonArkErrorSchema.infer;
