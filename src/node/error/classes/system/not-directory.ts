@@ -2,7 +2,7 @@ import { BaseError } from "@/std/error/classes/base";
 
 export const NODE_NOT_DIRECTORY_SYSTEM_ERROR_ENUM = {
   CODE: "NODE_NOT_DIRECTORY_SYSTEM_ERROR",
-  CAUSE: { ERRNO: -2 },
+  CAUSE: { ERRNO: -20 },
 } as const;
 
 export type NodeNotDirectorySystemErrorCode =
