@@ -2,6 +2,7 @@
   "recommendations": [
     "typescriptteam.native-preview",
     "oxc.oxc-vscode",
-    "vitest.explorer"
+    "vitest.explorer",
+    "arktypeio.arkdark"
   ]
 }

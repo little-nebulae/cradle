@@ -31,6 +31,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
+    "arktype": "3.0.2",
     "h3": "2.0.8",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
@@ -42,6 +43,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "arktype": "^3.0.0",
     "type-fest": "^6.0.0"
   },
   "devEngines": {
