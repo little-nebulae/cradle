@@ -69,6 +69,17 @@ export async function nodeWriteTextFile(
             cause: error,
           });
         }
+        if (NodeSystemError.isCause(error, "OVERFLOW")) {
+          return new NodeSystemError({
+            message: composeErrorMessage({
+              operation,
+              reason: `${absolutePath} refers to a file that is too large to be
+              opened`,
+            }),
+            shortCode: "OVERFLOW",
+            cause: error,
+          });
+        }
       }
       return new UnexpectedError({
         message: composeErrorMessage({ operation }),
