@@ -3,7 +3,7 @@ import {
   NewNoteSchema,
 } from "@note/shared/schemas";
 import { flatMessagesByPath, type } from "arktype";
-import { H3, HTTPError, readBody, serve } from "h3";
+import { H3, readBody, serve } from "h3";
 
 const api = new H3()
   .get("/", () => "OK")
@@ -14,19 +14,20 @@ const api = new H3()
     if (output instanceof type.errors) {
       const message = output.summary;
       console.error(message);
-      throw new HTTPError({
-        status: 422,
-        statusText: "Unprocessable Content",
-        body: InvalidNewNoteResponseBodySchema.from({
-          success: false,
-          error: {
-            code: "VALIDATION_ERROR",
-            message,
-            issues: flatMessagesByPath(output),
-          },
-        }),
+
+      event.res.status = 422;
+      event.res.statusText = "Unprocessable Content";
+      return InvalidNewNoteResponseBodySchema.from({
+        success: false,
+        error: {
+          code: "VALIDATION_ERROR",
+          message,
+          issues: flatMessagesByPath(output),
+        },
       });
     }
+
+    return "ok";
   });
 
 serve(api, { port: 3000 });
