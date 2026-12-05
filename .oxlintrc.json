@@ -39,6 +39,7 @@
     "max-statements": "off",
     "require-await": "off",
     "arrow-body-style": "off",
+    "new-cap": "off",
     "max-lines-per-function": "off",
     "max-classes-per-file": "off",
     "import/unambiguous": "off",
