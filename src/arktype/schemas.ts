@@ -30,3 +30,9 @@ export type SerializedArkError = typeof SerializedArkErrorSchema.infer;
 
 export const SerializedArkErrorsSchema = SerializedArkErrorSchema.array();
 export type SerializedArkErrors = typeof SerializedArkErrorsSchema.infer;
+
+export const FlatArkErrorMessagesByPathSchema = type(
+  "Record<string, string[]>",
+);
+export type FlatArkErrorMessagesByPath =
+  typeof FlatArkErrorMessagesByPathSchema.infer;
