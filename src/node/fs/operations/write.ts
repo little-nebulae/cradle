@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { NodeNoEntrySystemError } from "@/node/error/classes/system/no-entry";
+import { NodeNotDirectorySystemError } from "@/node/error/classes/system/not-directory";
 import { isNodeErrnoException } from "@/node/error/utils";
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/node/fs/constants";
 import { UnexpectedError } from "@/std/error/classes/unexpected";
@@ -33,6 +34,15 @@ export async function nodeWriteTextFile(
             message: composeErrorMessage({
               operation,
               reason: `a directory component in ${absolutePath} does not exist or is a dangling symbolic link`,
+            }),
+            cause: error,
+          });
+        }
+        if (NodeNotDirectorySystemError.isCause(error)) {
+          return new NodeNotDirectorySystemError({
+            message: composeErrorMessage({
+              operation,
+              reason: `a component used as a directory in ${absolutePath} is not a directory`,
             }),
             cause: error,
           });
