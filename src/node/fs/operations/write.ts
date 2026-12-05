@@ -1,10 +1,12 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { NodeFileTooBigSystemError } from "@/node/error/classes/system/file-too-big";
-import { NodeNameTooLongSystemError } from "@/node/error/classes/system/name-too-long";
-import { NodeNoEntrySystemError } from "@/node/error/classes/system/no-entry";
-import { NodeNotDirectorySystemError } from "@/node/error/classes/system/not-directory";
+import {
+  NodeFileTooBigSystemError,
+  NodeNameTooLongSystemError,
+  NodeNoEntrySystemError,
+  NodeNotDirectorySystemError,
+} from "@/node/error/classes/system";
 import { isNodeErrnoException } from "@/node/error/utils";
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/node/fs/constants";
 import { UnexpectedError } from "@/std/error/classes/unexpected";
