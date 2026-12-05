@@ -19,11 +19,11 @@ export const ArkErrorCodeSchema = type.enumerated(
   ...Object.values(ARKTYPE_ERROR_CODE_ENUM),
 );
 
-export const EncodedArkErrorSchema = type({
+export const SerializedArkErrorSchema = type({
   code: ArkErrorCodeSchema,
   path: "string[]",
   expected: "string",
   message: "string",
   "errors?": "this[]",
 });
-export type EncodedArkError = typeof EncodedArkErrorSchema.infer;
+export type SerializedArkError = typeof SerializedArkErrorSchema.infer;
