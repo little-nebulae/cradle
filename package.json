@@ -32,6 +32,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
+    "ai": "7.1.1",
     "arktype": "3.0.2",
     "h3": "2.0.8",
     "oxfmt": "0.81.0",
@@ -44,8 +45,14 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "ai": "^7.0.0",
     "arktype": "^3.0.0",
     "type-fest": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    }
   },
   "devEngines": {
     "packageManager": {
