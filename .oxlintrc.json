@@ -43,6 +43,7 @@
     "max-lines-per-function": "off",
     "max-classes-per-file": "off",
     "no-duplicate-imports": "off",
+    "no-shadow": "error",
     "import/unambiguous": "off",
     "import/prefer-default-export": "off",
     "import/max-dependencies": "off",
@@ -74,6 +75,8 @@
       "files": ["**/test/**", "**/*.test.ts", "**/*.test-d.ts"],
       "plugins": ["vitest"],
       "rules": {
+        "vitest/no-importing-vitest-globals": "off",
+        "vitest/require-hook": "off",
         "vitest/consistent-test-it": ["error", { "withinDescribe": "test" }]
       }
     }
