@@ -16,3 +16,7 @@ export interface ToolMessage extends ToolModelMessage {
   id: MessageId;
 }
 export type Message = UserMessage | AssistantMessage | ToolMessage;
+
+export interface Db {
+  messages: Map<MessageId, Message>;
+}
