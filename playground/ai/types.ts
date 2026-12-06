@@ -3,14 +3,16 @@ import type {
   ToolModelMessage,
   UserModelMessage,
 } from "ai";
+import type { Tagged } from "type-fest";
 
+export type MessageId = Tagged<string, "MessageId">;
 export interface UserMessage extends UserModelMessage {
-  id: string;
+  id: MessageId;
 }
 export interface AssistantMessage extends AssistantModelMessage {
-  id: string;
+  id: MessageId;
 }
 export interface ToolMessage extends ToolModelMessage {
-  id: string;
+  id: MessageId;
 }
 export type Message = UserMessage | AssistantMessage | ToolMessage;
